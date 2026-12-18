@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Organize suas tarefas acadêmicas, disciplinas e prazos em um só lugar."><title>Pauta — Organizador acadêmico</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <a class="brand" href="./" aria-label="Pauta, início"><span class="mark">p.</span><span>pauta<span class="brand-sub">SEU SEMESTRE, EM ORDEM</span></span></a>
+ <div class="nav-label">ESPAÇO DE ESTUDOS</div>
+ <nav aria-label="Visualizações"><button class="nav-item active" data-view="todas"><span>▤</span> Todas as tarefas <b id="nav-total">0</b></button><button class="nav-item" data-view="atrasadas"><span>◷</span> Atrasadas <b id="nav-late">0</b></button><button class="nav-item" data-view="concluidas"><span>✓</span> Concluídas <b id="nav-done">0</b></button></nav>
+ <div class="side-note"><div class="note-icon">✦</div><strong>Um passo de cada vez.</strong><p>Organize o que precisa fazer e abra espaço para aprender.</p></div>
+ <div class="local-note"><span class="small-dot"></span> Dados neste navegador<p>As tarefas ficam neste dispositivo. Não há sincronização ou backup.</p></div>
+</aside>
+<main>
+ <header class="topbar"><span>Meu espaço acadêmico</span><span class="date" id="today"></span></header>
+ <section class="intro"><div><p class="eyebrow">MENOS CORRERIA. MAIS CLAREZA.</p><h1>Seu semestre em pauta.</h1><p class="subtitle">Atividades, disciplinas e prazos. Tudo no seu ritmo.</p></div><button class="primary" id="new-task"><span aria-hidden="true">＋</span> Nova tarefa</button></section>
+ <section class="stats" aria-label="Resumo das tarefas"><div class="stat"><span>Pendentes</span><strong id="pending-count">0</strong><small>Para tirar do papel</small></div><div class="stat"><span>Para hoje</span><strong id="today-count">0</strong><small>Um foco para o seu dia</small></div><div class="stat late"><span>Atrasadas</span><strong id="late-count">0</strong><small>Vamos reorganizar?</small></div><div class="stat"><span>Concluídas</span><strong id="done-count">0</strong><small>Cada entrega conta</small></div></section>
+ <section class="workspace" aria-labelledby="list-title"><div class="section-top"><div><h2 id="list-title">Todas as tarefas</h2><p id="result-count">Nenhuma tarefa cadastrada</p></div><span class="sort-label">Prazo mais próximo primeiro</span></div>
+ <div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar pelo título…" aria-label="Buscar pelo título"></label><label class="select-wrap"><span class="sr-only">Disciplina</span><select id="subject-filter" aria-label="Filtrar por disciplina"><option value="">Todas as disciplinas</option></select></label><label class="select-wrap"><span class="sr-only">Situação</span><select id="status-filter" aria-label="Filtrar por situação"><option value="todas">Todas as situações</option><option value="pendentes">Pendentes</option><option value="atrasadas">Atrasadas</option><option value="concluidas">Concluídas</option></select></label><button id="clear-filters" class="text-button">Limpar filtros</button></div>
+ <div id="message" role="status" aria-live="polite" hidden></div>
+ <div id="task-list" class="task-list"></div>
+ <div id="empty" class="empty"><div class="empty-art" aria-hidden="true"><div class="paper"><i></i><i></i><i></i><span>✓</span></div><b>✦</b></div><h3>Sua próxima conquista começa aqui.</h3><p>Adicione uma atividade e deixe seus próximos passos mais claros.</p><button id="empty-add" class="primary">Criar minha primeira tarefa</button></div>
+ </section>
+ <footer>Feito para acompanhar o seu aprendizado.<span>Pauta · Organizador acadêmico</span></footer>
+</main>
+</div>
+<dialog id="task-dialog" aria-labelledby="dialog-title"><form id="task-form" novalidate><div class="dialog-heading"><div><p class="eyebrow">UM PASSO MAIS PERTO</p><h2 id="dialog-title">Nova tarefa</h2></div><button type="button" class="icon-button" id="close-form" aria-label="Fechar formulário">×</button></div><label>Título da atividade<input id="title" name="title" maxlength="121" required placeholder="Ex.: Entregar lista de Cálculo II" autocomplete="off"></label><label>Disciplina<input id="subject" name="subject" maxlength="121" required placeholder="Ex.: Cálculo II" list="subjects" autocomplete="off"><datalist id="subjects"></datalist></label><div class="form-row"><label>Prazo<input id="due" name="due" type="date" min="0001-01-01" max="9999-12-31" required></label><label>Prioridade<select id="priority" name="priority" aria-label="Prioridade"><option value="baixa">Baixa</option><option value="media" selected>Média</option><option value="alta">Alta</option></select></label></div><p id="form-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" class="secondary" id="cancel-form">Cancelar</button><button type="submit" class="primary">Salvar tarefa</button></div></form></dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Excluir tarefa?</h2><p id="delete-description"></p><p class="muted">Esta ação não pode ser desfeita.</p><div class="dialog-actions"><button class="secondary" id="cancel-delete">Manter tarefa</button><button class="danger" id="confirm-delete">Excluir tarefa</button></div></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
